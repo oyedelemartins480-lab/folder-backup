@@ -87,3 +87,12 @@ def test_cli(src, tmp_path, capsys):
     assert main(["run", str(src), out, "--keep", "0"]) == 1
     text = capsys.readouterr()
     assert "2 files" in text.out and "No changes" in text.out and "at least 1" in text.err
+
+
+def test_folder_names_with_brackets_are_found_again(tmp_path):
+    root = tmp_path / "photos [2026]"
+    root.mkdir()
+    (root / "a").write_text("one")
+    assert core.create(root, tmp_path / "out", now=T0)
+    assert core.create(root, tmp_path / "out") is None
+    assert len(core.list_backups(root.name, tmp_path / "out")) == 1
