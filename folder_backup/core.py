@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import fnmatch
+import glob
 import hashlib
 import json
 import os
@@ -46,7 +47,7 @@ def _hash(fh) -> str:
 
 def list_backups(name: str, dest: Path) -> list[Backup]:
     found = []
-    for path in dest.glob(f"{name}_*.zip"):
+    for path in dest.glob(f"{glob.escape(name)}_*.zip"):
         try:
             found.append(Backup(path, datetime.strptime(path.stem.removeprefix(f"{name}_"), STAMP)))
         except ValueError:
